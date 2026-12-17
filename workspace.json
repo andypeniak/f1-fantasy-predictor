@@ -1,0 +1,1284 @@
+{
+  "configuration" : { },
+  "description" : "Модель C4 системи формування рекомендованих складів та DRS Boost для F1 Fantasy",
+  "documentation" : { },
+  "id" : 0,
+  "model" : {
+    "deploymentNodes" : [ {
+      "children" : [ {
+        "containerInstances" : [ {
+          "containerId" : "7",
+          "environment" : "Production",
+          "id" : "59",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "webInst"
+          },
+          "relationships" : [ {
+            "description" : "Надсилає запити й команди",
+            "destinationId" : "63",
+            "id" : "64",
+            "linkedRelationshipId" : "30",
+            "sourceId" : "59",
+            "technology" : "JSON/HTTPS"
+          }, {
+            "description" : "Завантажує SPA, надсилає запити",
+            "destinationId" : "62",
+            "id" : "78",
+            "sourceId" : "59",
+            "tags" : "Relationship",
+            "technology" : "HTTPS, порт 443"
+          } ],
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "58",
+        "instances" : "1",
+        "name" : "Веб-браузер",
+        "properties" : {
+          "structurizr.dsl.identifier" : "a5de5db8-135c-4a44-a9f3-909bc3e6e5cd"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Chrome, Safari, Firefox або Edge"
+      } ],
+      "environment" : "Production",
+      "id" : "57",
+      "instances" : "1",
+      "name" : "Пристрій актора",
+      "properties" : {
+        "structurizr.dsl.identifier" : "6de11a89-cc09-43bb-bf3b-f2446308ca4e"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "ПК або смартфон"
+    }, {
+      "children" : [ {
+        "children" : [ {
+          "containerInstances" : [ {
+            "containerId" : "12",
+            "environment" : "Production",
+            "id" : "68",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "workerInst"
+            },
+            "relationships" : [ {
+              "description" : "Забирає завдання, записує результат",
+              "destinationId" : "65",
+              "id" : "69",
+              "linkedRelationshipId" : "34",
+              "sourceId" : "68",
+              "technology" : "Redis/TCP"
+            }, {
+              "description" : "Читає дані, зберігає моделі й прогнози",
+              "destinationId" : "71",
+              "id" : "73",
+              "linkedRelationshipId" : "35",
+              "sourceId" : "68",
+              "technology" : "SQL/TCP"
+            }, {
+              "description" : "Зберігає й завантажує файли моделей",
+              "destinationId" : "75",
+              "id" : "76",
+              "linkedRelationshipId" : "36",
+              "sourceId" : "68",
+              "technology" : "Файловий доступ"
+            } ],
+            "tags" : "Container Instance"
+          } ],
+          "description" : "Окремо для термінових завдань і для навчання",
+          "environment" : "Production",
+          "id" : "67",
+          "instances" : "2",
+          "name" : "Процеси обробника",
+          "properties" : {
+            "structurizr.dsl.identifier" : "f415d991-9cf8-4476-8c2c-6d6fd65ef932"
+          },
+          "tags" : "Element,Deployment Node,",
+          "technology" : "Docker, ліміт процесора"
+        }, {
+          "containerInstances" : [ {
+            "containerId" : "10",
+            "environment" : "Production",
+            "id" : "71",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "dbInst"
+            },
+            "relationships" : [ {
+              "description" : "Щоденна резервна копія",
+              "destinationId" : "77",
+              "id" : "80",
+              "sourceId" : "71",
+              "tags" : "Relationship",
+              "technology" : "HTTPS"
+            } ],
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "70",
+          "instances" : "1",
+          "name" : "СКБД",
+          "properties" : {
+            "structurizr.dsl.identifier" : "23f8637f-da9b-44cc-bbb6-4e717fb51ee1"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "MySQL 8.4 Community Server"
+        }, {
+          "containerInstances" : [ {
+            "containerId" : "11",
+            "environment" : "Production",
+            "id" : "75",
+            "instanceId" : 1,
+            "properties" : {
+              "structurizr.dsl.identifier" : "storeInst"
+            },
+            "relationships" : [ {
+              "description" : "Щоденна резервна копія",
+              "destinationId" : "77",
+              "id" : "81",
+              "sourceId" : "75",
+              "tags" : "Relationship",
+              "technology" : "HTTPS"
+            } ],
+            "tags" : "Container Instance"
+          } ],
+          "environment" : "Production",
+          "id" : "74",
+          "instances" : "1",
+          "name" : "Постійний том",
+          "properties" : {
+            "structurizr.dsl.identifier" : "cd1633bf-e3c8-4b72-baf0-012fa96566e1"
+          },
+          "tags" : "Element,Deployment Node",
+          "technology" : "Docker volume, SSD"
+        } ],
+        "containerInstances" : [ {
+          "containerId" : "8",
+          "environment" : "Production",
+          "id" : "63",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "apiInst"
+          },
+          "relationships" : [ {
+            "description" : "Ставить завдання, читає їхній стан",
+            "destinationId" : "65",
+            "id" : "66",
+            "linkedRelationshipId" : "33",
+            "sourceId" : "63",
+            "technology" : "Redis/TCP"
+          }, {
+            "description" : "Читає прогнози й правила, зберігає склади",
+            "destinationId" : "71",
+            "id" : "72",
+            "linkedRelationshipId" : "32",
+            "sourceId" : "63",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Container Instance"
+        }, {
+          "containerId" : "9",
+          "environment" : "Production",
+          "id" : "65",
+          "instanceId" : 1,
+          "properties" : {
+            "structurizr.dsl.identifier" : "queueInst"
+          },
+          "tags" : "Container Instance"
+        } ],
+        "environment" : "Production",
+        "id" : "61",
+        "infrastructureNodes" : [ {
+          "description" : "Завершує TLS, роздає файли SPA, передає запити до API",
+          "environment" : "Production",
+          "id" : "62",
+          "name" : "Зворотний проксі",
+          "properties" : {
+            "structurizr.dsl.identifier" : "proxy"
+          },
+          "relationships" : [ {
+            "description" : "Передає запити до API",
+            "destinationId" : "63",
+            "id" : "79",
+            "sourceId" : "62",
+            "tags" : "Relationship",
+            "technology" : "HTTP, порт 8000"
+          } ],
+          "tags" : "Element,Infrastructure Node",
+          "technology" : "nginx"
+        } ],
+        "instances" : "1",
+        "name" : "Віртуальний сервер",
+        "properties" : {
+          "structurizr.dsl.identifier" : "e8849eba-8f54-4777-8b88-12cd3f0319ed"
+        },
+        "tags" : "Element,Deployment Node",
+        "technology" : "Ubuntu Server 24.04 LTS, Docker Engine"
+      } ],
+      "environment" : "Production",
+      "id" : "60",
+      "infrastructureNodes" : [ {
+        "description" : "Щоденні копії БД і файлів моделей",
+        "environment" : "Production",
+        "id" : "77",
+        "name" : "Сховище резервних копій",
+        "properties" : {
+          "structurizr.dsl.identifier" : "backup"
+        },
+        "tags" : "Element,Infrastructure Node",
+        "technology" : "Об'єктне сховище"
+      } ],
+      "instances" : "1",
+      "name" : "Хмарний провайдер",
+      "properties" : {
+        "structurizr.dsl.identifier" : "22fab4ec-d4ba-44d0-b626-76764a79df73"
+      },
+      "tags" : "Element,Deployment Node",
+      "technology" : "Дата-центр у ЄС"
+    } ],
+    "people" : [ {
+      "description" : "Гравець F1 Fantasy. Підбирає склад без входу, а для збереження складу автентифікується",
+      "id" : "1",
+      "name" : "Користувач",
+      "properties" : {
+        "structurizr.dsl.identifier" : "user"
+      },
+      "relationships" : [ {
+        "description" : "Запитує рекомендовані склади, зберігає обраний склад",
+        "destinationId" : "6",
+        "id" : "22",
+        "sourceId" : "1",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Підбирає та зберігає склади",
+        "destinationId" : "7",
+        "id" : "27",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person,Особа"
+    }, {
+      "description" : "Завантажує дані й правила гри, запускає оновлення моделей і прогнозів",
+      "id" : "2",
+      "name" : "Інженер даних",
+      "properties" : {
+        "structurizr.dsl.identifier" : "engineer"
+      },
+      "relationships" : [ {
+        "description" : "Завантажує дані й правила, запускає оновлення моделей і прогнозів",
+        "destinationId" : "6",
+        "id" : "23",
+        "sourceId" : "2",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Завантажує дані, запускає оновлення",
+        "destinationId" : "7",
+        "id" : "28",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person,Особа"
+    } ],
+    "softwareSystems" : [ {
+      "description" : "Підтверджує особу за обліковими даними",
+      "documentation" : { },
+      "id" : "3",
+      "name" : "Провайдер автентифікації",
+      "properties" : {
+        "structurizr.dsl.identifier" : "auth"
+      },
+      "tags" : "Element,Software System,Зовнішня система"
+    }, {
+      "description" : "Відкрите джерело даних практик і кваліфікацій",
+      "documentation" : { },
+      "id" : "4",
+      "name" : "FastF1",
+      "properties" : {
+        "structurizr.dsl.identifier" : "fastf1"
+      },
+      "tags" : "Element,Software System,Зовнішня система"
+    }, {
+      "description" : "Відкрите джерело календаря, заявок і результатів Гран-Прі",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Jolpica F1",
+      "properties" : {
+        "structurizr.dsl.identifier" : "jolpica"
+      },
+      "tags" : "Element,Software System,Зовнішня система"
+    }, {
+      "containers" : [ {
+        "description" : "Інтерфейс підбору складів, входу й запуску оновлень",
+        "documentation" : { },
+        "id" : "7",
+        "name" : "Веб-застосунок",
+        "properties" : {
+          "structurizr.dsl.identifier" : "web"
+        },
+        "relationships" : [ {
+          "description" : "Переадресовує актора на вхід",
+          "destinationId" : "3",
+          "id" : "29",
+          "sourceId" : "7",
+          "tags" : "Relationship",
+          "technology" : "OIDC/HTTPS"
+        }, {
+          "description" : "Надсилає запити й команди",
+          "destinationId" : "8",
+          "id" : "30",
+          "sourceId" : "7",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container,Браузер",
+        "technology" : "TypeScript, React (SPA)"
+      }, {
+        "description" : "Підбирає та зберігає склади, автентифікує акторів, ставить завдання в чергу",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "Predictor API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Обмінює код входу на дані особи",
+          "destinationId" : "3",
+          "id" : "31",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "OIDC/HTTPS"
+        }, {
+          "description" : "Читає прогнози й правила, зберігає склади",
+          "destinationId" : "10",
+          "id" : "32",
+          "sourceId" : "8",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Ставить завдання, читає їхній стан",
+          "destinationId" : "9",
+          "id" : "33",
+          "sourceId" : "8",
+          "tags" : "Relationship,Асинхронний",
+          "technology" : "Redis/TCP"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python, FastAPI"
+      }, {
+        "description" : "Завдання, їхній стан і результат",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Черга завдань",
+        "properties" : {
+          "structurizr.dsl.identifier" : "queue"
+        },
+        "tags" : "Element,Container,Черга",
+        "technology" : "Redis, RQ"
+      }, {
+        "description" : "15 таблиць ЛР № 4: дані гри, моделі, прогнози, склади",
+        "documentation" : { },
+        "id" : "10",
+        "name" : "База даних f1_fantasy",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container,База даних",
+        "technology" : "MySQL 8.4"
+      }, {
+        "description" : "Файли навчених моделей",
+        "documentation" : { },
+        "id" : "11",
+        "name" : "Сховище моделей",
+        "properties" : {
+          "structurizr.dsl.identifier" : "store"
+        },
+        "tags" : "Element,Container,Файлове сховище",
+        "technology" : "Файлова система"
+      }, {
+        "components" : [ {
+          "description" : "Отримує завдання з черги, викликає сценарій, записує результат",
+          "documentation" : { },
+          "group" : "Вхідний шар",
+          "id" : "13",
+          "name" : "Приймач завдань",
+          "properties" : {
+            "structurizr.dsl.identifier" : "taskIn"
+          },
+          "relationships" : [ {
+            "description" : "Забирає завдання, записує результат",
+            "destinationId" : "9",
+            "id" : "39",
+            "sourceId" : "13",
+            "tags" : "Relationship,Асинхронний",
+            "technology" : "Redis/TCP"
+          }, {
+            "description" : "Передає завдання UC-06, UC-07",
+            "destinationId" : "14",
+            "id" : "40",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Передає завдання UC-08, UC-10",
+            "destinationId" : "15",
+            "id" : "41",
+            "sourceId" : "13",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "RQ worker"
+        }, {
+          "description" : "Перевіряє й зберігає дані та правила (UC-06, UC-07)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "14",
+          "name" : "Сервіс завантаження даних",
+          "properties" : {
+            "structurizr.dsl.identifier" : "dataSvc"
+          },
+          "relationships" : [ {
+            "description" : "Запитує дані сесій",
+            "destinationId" : "19",
+            "id" : "42",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Зберігає перевірені дані й правила",
+            "destinationId" : "20",
+            "id" : "43",
+            "sourceId" : "14",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль, pydantic"
+        }, {
+          "description" : "Сценарії оновлення моделей і прогнозів (UC-08, UC-10)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "15",
+          "name" : "Керування моделями",
+          "properties" : {
+            "structurizr.dsl.identifier" : "modelMgr"
+          },
+          "relationships" : [ {
+            "description" : "Передає моделі на оцінку",
+            "destinationId" : "16",
+            "id" : "44",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Запускає прогнозування",
+            "destinationId" : "17",
+            "id" : "45",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Навчає кандидатів",
+            "destinationId" : "18",
+            "id" : "46",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Читає проведені Гран-Прі",
+            "destinationId" : "20",
+            "id" : "47",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Читає поточні, зберігає прийняті моделі",
+            "destinationId" : "21",
+            "id" : "48",
+            "sourceId" : "15",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Обчислює метрики й перевіряє пороги (UC-09)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "16",
+          "name" : "Сервіс оцінки якості",
+          "properties" : {
+            "structurizr.dsl.identifier" : "qualitySvc"
+          },
+          "relationships" : [ {
+            "description" : "Оцінює на тестовій вибірці",
+            "destinationId" : "18",
+            "id" : "49",
+            "sourceId" : "16",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Оновлює прогнози на найближчий Гран-Прі (UC-10)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "17",
+          "name" : "Сервіс прогнозування",
+          "properties" : {
+            "structurizr.dsl.identifier" : "forecastSvc"
+          },
+          "relationships" : [ {
+            "description" : "Обчислює прогнози",
+            "destinationId" : "18",
+            "id" : "50",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          }, {
+            "description" : "Читає правила, зберігає прогнози",
+            "destinationId" : "20",
+            "id" : "51",
+            "sourceId" : "17",
+            "tags" : "Relationship"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "Python-модуль"
+        }, {
+          "description" : "Алгоритми прогнозу результатів і зміни цін (патерн Strategy)",
+          "documentation" : { },
+          "group" : "Шар застосунку й домену",
+          "id" : "18",
+          "name" : "Стратегії моделей",
+          "properties" : {
+            "structurizr.dsl.identifier" : "strategies"
+          },
+          "tags" : "Element,Component",
+          "technology" : "scikit-learn, NumPy"
+        }, {
+          "description" : "Зводять відповіді FastF1 і Jolpica F1 до єдиного формату (патерн Adapter)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "19",
+          "name" : "Адаптери джерел даних",
+          "properties" : {
+            "structurizr.dsl.identifier" : "sourceAdapters"
+          },
+          "relationships" : [ {
+            "description" : "Отримує дані завершених сесій",
+            "destinationId" : "4",
+            "id" : "52",
+            "sourceId" : "19",
+            "tags" : "Relationship",
+            "technology" : "HTTPS"
+          }, {
+            "description" : "Отримує календар, заявки й результати",
+            "destinationId" : "5",
+            "id" : "53",
+            "sourceId" : "19",
+            "tags" : "Relationship",
+            "technology" : "JSON/HTTPS"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "fastf1, httpx"
+        }, {
+          "description" : "Гран-Прі, правила та прогнози (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "20",
+          "name" : "Репозиторії даних гри",
+          "properties" : {
+            "structurizr.dsl.identifier" : "gameRepos"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує дані гри",
+            "destinationId" : "10",
+            "id" : "54",
+            "sourceId" : "20",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "SQLAlchemy"
+        }, {
+          "description" : "Запис моделі з метриками та її файл (патерн Repository)",
+          "documentation" : { },
+          "group" : "Шар інфраструктури",
+          "id" : "21",
+          "name" : "Репозиторій моделей",
+          "properties" : {
+            "structurizr.dsl.identifier" : "modelRepo"
+          },
+          "relationships" : [ {
+            "description" : "Читає й записує моделі та метрики",
+            "destinationId" : "10",
+            "id" : "55",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "SQL/TCP"
+          }, {
+            "description" : "Зберігає й завантажує файли моделей",
+            "destinationId" : "11",
+            "id" : "56",
+            "sourceId" : "21",
+            "tags" : "Relationship",
+            "technology" : "Файловий доступ"
+          } ],
+          "tags" : "Element,Component",
+          "technology" : "SQLAlchemy, joblib"
+        } ],
+        "description" : "Завантажує дані, навчає й оцінює моделі, оновлює прогнози",
+        "documentation" : { },
+        "id" : "12",
+        "name" : "Обробник моделей і даних",
+        "properties" : {
+          "structurizr.dsl.identifier" : "worker"
+        },
+        "relationships" : [ {
+          "description" : "Забирає завдання, записує результат",
+          "destinationId" : "9",
+          "id" : "34",
+          "sourceId" : "12",
+          "tags" : "Relationship,Асинхронний",
+          "technology" : "Redis/TCP"
+        }, {
+          "description" : "Читає дані, зберігає моделі й прогнози",
+          "destinationId" : "10",
+          "id" : "35",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "SQL/TCP"
+        }, {
+          "description" : "Зберігає й завантажує файли моделей",
+          "destinationId" : "11",
+          "id" : "36",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "Файловий доступ"
+        }, {
+          "description" : "Отримує дані завершених сесій",
+          "destinationId" : "4",
+          "id" : "37",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "HTTPS"
+        }, {
+          "description" : "Отримує календар, заявки й результати",
+          "destinationId" : "5",
+          "id" : "38",
+          "sourceId" : "12",
+          "tags" : "Relationship",
+          "technology" : "JSON/HTTPS"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Python, RQ, scikit-learn"
+      } ],
+      "description" : "Прогнозує результати Гран-Прі та зміни цін, формує рекомендовані склади з DRS Boost",
+      "documentation" : { },
+      "id" : "6",
+      "name" : "F1 Fantasy Predictor",
+      "properties" : {
+        "structurizr.dsl.identifier" : "fpp"
+      },
+      "relationships" : [ {
+        "description" : "Переадресовує на вхід, отримує підтвердження особи та email",
+        "destinationId" : "3",
+        "id" : "24",
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Отримує дані завершених сесій",
+        "destinationId" : "4",
+        "id" : "25",
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      }, {
+        "description" : "Отримує календар, заявки й результати",
+        "destinationId" : "5",
+        "id" : "26",
+        "sourceId" : "6",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Software System,Розроблювана система"
+    } ]
+  },
+  "name" : "F1 Fantasy Predictor",
+  "properties" : {
+    "structurizr.dsl" : "d29ya3NwYWNlICJGMSBGYW50YXN5IFByZWRpY3RvciIgItCc0L7QtNC10LvRjCBDNCDRgdC40YHRgtC10LzQuCDRhNC+0YDQvNGD0LLQsNC90L3RjyDRgNC10LrQvtC80LXQvdC00L7QstCw0L3QuNGFINGB0LrQu9Cw0LTRltCyINGC0LAgRFJTIEJvb3N0INC00LvRjyBGMSBGYW50YXN5IiB7CgogICAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCgogICAgbW9kZWwgewogICAgICAgIC8vINCe0YHQvtCx0Lg6INC+0YHQvdC+0LLQvdGWINCw0LrRgtC+0YDQuCDQm9CgIOKEliA2CiAgICAgICAgdXNlciA9IHBlcnNvbiAi0JrQvtGA0LjRgdGC0YPQstCw0YciICLQk9GA0LDQstC10YbRjCBGMSBGYW50YXN5LiDQn9GW0LTQsdC40YDQsNGUINGB0LrQu9Cw0LQg0LHQtdC3INCy0YXQvtC00YMsINCwINC00LvRjyDQt9Cx0LXRgNC10LbQtdC90L3RjyDRgdC60LvQsNC00YMg0LDQstGC0LXQvdGC0LjRhNGW0LrRg9GU0YLRjNGB0Y8iICLQntGB0L7QsdCwIgogICAgICAgIGVuZ2luZWVyID0gcGVyc29uICLQhtC90LbQtdC90LXRgCDQtNCw0L3QuNGFIiAi0JfQsNCy0LDQvdGC0LDQttGD0ZQg0LTQsNC90ZYg0Lkg0L/RgNCw0LLQuNC70LAg0LPRgNC4LCDQt9Cw0L/Rg9GB0LrQsNGUINC+0L3QvtCy0LvQtdC90L3RjyDQvNC+0LTQtdC70LXQuSDRliDQv9GA0L7Qs9C90L7Qt9GW0LIiICLQntGB0L7QsdCwIgoKICAgICAgICAvLyDQl9C+0LLQvdGW0YjQvdGWINGB0LjRgdGC0LXQvNC4OiDQtNGA0YPQs9C+0YDRj9C00L3QuNC5INCw0LrRgtC+0YAg0JvQoCDihJYgNiDRgtCwINC00LbQtdGA0LXQu9CwINC00LDQvdC40YUg0ZbQtyBRUi0wNSAo0JvQoCDihJYgMSkKICAgICAgICBhdXRoID0gc29mdHdhcmVTeXN0ZW0gItCf0YDQvtCy0LDQudC00LXRgCDQsNCy0YLQtdC90YLQuNGE0ZbQutCw0YbRltGXIiAi0J/RltC00YLQstC10YDQtNC20YPRlCDQvtGB0L7QsdGDINC30LAg0L7QsdC70ZbQutC+0LLQuNC80Lgg0LTQsNC90LjQvNC4IiAi0JfQvtCy0L3RltGI0L3RjyDRgdC40YHRgtC10LzQsCIKICAgICAgICBmYXN0ZjEgPSBzb2Z0d2FyZVN5c3RlbSAiRmFzdEYxIiAi0JLRltC00LrRgNC40YLQtSDQtNC20LXRgNC10LvQviDQtNCw0L3QuNGFINC/0YDQsNC60YLQuNC6INGWINC60LLQsNC70ZbRhNGW0LrQsNGG0ZbQuSIgItCX0L7QstC90ZbRiNC90Y8g0YHQuNGB0YLQtdC80LAiCiAgICAgICAgam9scGljYSA9IHNvZnR3YXJlU3lzdGVtICJKb2xwaWNhIEYxIiAi0JLRltC00LrRgNC40YLQtSDQtNC20LXRgNC10LvQviDQutCw0LvQtdC90LTQsNGA0Y8sINC30LDRj9Cy0L7QuiDRliDRgNC10LfRg9C70YzRgtCw0YLRltCyINCT0YDQsNC9LdCf0YDRliIgItCX0L7QstC90ZbRiNC90Y8g0YHQuNGB0YLQtdC80LAiCgogICAgICAgIGZwcCA9IHNvZnR3YXJlU3lzdGVtICJGMSBGYW50YXN5IFByZWRpY3RvciIgItCf0YDQvtCz0L3QvtC30YPRlCDRgNC10LfRg9C70YzRgtCw0YLQuCDQk9GA0LDQvS3Qn9GA0ZYg0YLQsCDQt9C80ZbQvdC4INGG0ZbQvSwg0YTQvtGA0LzRg9GUINGA0LXQutC+0LzQtdC90LTQvtCy0LDQvdGWINGB0LrQu9Cw0LTQuCDQtyBEUlMgQm9vc3QiICLQoNC+0LfRgNC+0LHQu9GO0LLQsNC90LAg0YHQuNGB0YLQtdC80LAiIHsKICAgICAgICAgICAgd2ViID0gY29udGFpbmVyICLQktC10LEt0LfQsNGB0YLQvtGB0YPQvdC+0LoiICLQhtC90YLQtdGA0YTQtdC50YEg0L/RltC00LHQvtGA0YMg0YHQutC70LDQtNGW0LIsINCy0YXQvtC00YMg0Lkg0LfQsNC/0YPRgdC60YMg0L7QvdC+0LLQu9C10L3RjCIgIlR5cGVTY3JpcHQsIFJlYWN0IChTUEEpIiAi0JHRgNCw0YPQt9C10YAiCiAgICAgICAgICAgIGFwaSA9IGNvbnRhaW5lciAiUHJlZGljdG9yIEFQSSIgItCf0ZbQtNCx0LjRgNCw0ZQg0YLQsCDQt9Cx0LXRgNGW0LPQsNGUINGB0LrQu9Cw0LTQuCwg0LDQstGC0LXQvdGC0LjRhNGW0LrRg9GUINCw0LrRgtC+0YDRltCyLCDRgdGC0LDQstC40YLRjCDQt9Cw0LLQtNCw0L3QvdGPINCyINGH0LXRgNCz0YMiICJQeXRob24sIEZhc3RBUEkiCiAgICAgICAgICAgIHF1ZXVlID0gY29udGFpbmVyICLQp9C10YDQs9CwINC30LDQstC00LDQvdGMIiAi0JfQsNCy0LTQsNC90L3Rjywg0ZfRhdC90ZbQuSDRgdGC0LDQvSDRliDRgNC10LfRg9C70YzRgtCw0YIiICJSZWRpcywgUlEiICLQp9C10YDQs9CwIgogICAgICAgICAgICBkYiA9IGNvbnRhaW5lciAi0JHQsNC30LAg0LTQsNC90LjRhSBmMV9mYW50YXN5IiAiMTUg0YLQsNCx0LvQuNGG0Ywg0JvQoCDihJYgNDog0LTQsNC90ZYg0LPRgNC4LCDQvNC+0LTQtdC70ZYsINC/0YDQvtCz0L3QvtC30LgsINGB0LrQu9Cw0LTQuCIgIk15U1FMIDguNCIgItCR0LDQt9CwINC00LDQvdC40YUiCiAgICAgICAgICAgIHN0b3JlID0gY29udGFpbmVyICLQodGF0L7QstC40YnQtSDQvNC+0LTQtdC70LXQuSIgItCk0LDQudC70Lgg0L3QsNCy0YfQtdC90LjRhSDQvNC+0LTQtdC70LXQuSIgItCk0LDQudC70L7QstCwINGB0LjRgdGC0LXQvNCwIiAi0KTQsNC50LvQvtCy0LUg0YHRhdC+0LLQuNGJ0LUiCgogICAgICAgICAgICB3b3JrZXIgPSBjb250YWluZXIgItCe0LHRgNC+0LHQvdC40Log0LzQvtC00LXQu9C10Lkg0ZYg0LTQsNC90LjRhSIgItCX0LDQstCw0L3RgtCw0LbRg9GUINC00LDQvdGWLCDQvdCw0LLRh9Cw0ZQg0Lkg0L7RhtGW0L3RjtGUINC80L7QtNC10LvRliwg0L7QvdC+0LLQu9GO0ZQg0L/RgNC+0LPQvdC+0LfQuCIgIlB5dGhvbiwgUlEsIHNjaWtpdC1sZWFybiIgewogICAgICAgICAgICAgICAgZ3JvdXAgItCS0YXRltC00L3QuNC5INGI0LDRgCIgewogICAgICAgICAgICAgICAgICAgIHRhc2tJbiA9IGNvbXBvbmVudCAi0J/RgNC40LnQvNCw0Ycg0LfQsNCy0LTQsNC90YwiICLQntGC0YDQuNC80YPRlCDQt9Cw0LLQtNCw0L3QvdGPINC3INGH0LXRgNCz0LgsINCy0LjQutC70LjQutCw0ZQg0YHRhtC10L3QsNGA0ZbQuSwg0LfQsNC/0LjRgdGD0ZQg0YDQtdC30YPQu9GM0YLQsNGCIiAiUlEgd29ya2VyIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgZ3JvdXAgItCo0LDRgCDQt9Cw0YHRgtC+0YHRg9C90LrRgyDQuSDQtNC+0LzQtdC90YMiIHsKICAgICAgICAgICAgICAgICAgICBkYXRhU3ZjID0gY29tcG9uZW50ICLQodC10YDQstGW0YEg0LfQsNCy0LDQvdGC0LDQttC10L3QvdGPINC00LDQvdC40YUiICLQn9C10YDQtdCy0ZbRgNGP0ZQg0Lkg0LfQsdC10YDRltCz0LDRlCDQtNCw0L3RliDRgtCwINC/0YDQsNCy0LjQu9CwIChVQy0wNiwgVUMtMDcpIiAiUHl0aG9uLdC80L7QtNGD0LvRjCwgcHlkYW50aWMiCiAgICAgICAgICAgICAgICAgICAgbW9kZWxNZ3IgPSBjb21wb25lbnQgItCa0LXRgNGD0LLQsNC90L3RjyDQvNC+0LTQtdC70Y/QvNC4IiAi0KHRhtC10L3QsNGA0ZbRlyDQvtC90L7QstC70LXQvdC90Y8g0LzQvtC00LXQu9C10Lkg0ZYg0L/RgNC+0LPQvdC+0LfRltCyIChVQy0wOCwgVUMtMTApIiAiUHl0aG9uLdC80L7QtNGD0LvRjCIKICAgICAgICAgICAgICAgICAgICBxdWFsaXR5U3ZjID0gY29tcG9uZW50ICLQodC10YDQstGW0YEg0L7RhtGW0L3QutC4INGP0LrQvtGB0YLRliIgItCe0LHRh9C40YHQu9GO0ZQg0LzQtdGC0YDQuNC60Lgg0Lkg0L/QtdGA0LXQstGW0YDRj9GUINC/0L7RgNC+0LPQuCAoVUMtMDkpIiAiUHl0aG9uLdC80L7QtNGD0LvRjCIKICAgICAgICAgICAgICAgICAgICBmb3JlY2FzdFN2YyA9IGNvbXBvbmVudCAi0KHQtdGA0LLRltGBINC/0YDQvtCz0L3QvtC30YPQstCw0L3QvdGPIiAi0J7QvdC+0LLQu9GO0ZQg0L/RgNC+0LPQvdC+0LfQuCDQvdCwINC90LDQudCx0LvQuNC20YfQuNC5INCT0YDQsNC9LdCf0YDRliAoVUMtMTApIiAiUHl0aG9uLdC80L7QtNGD0LvRjCIKICAgICAgICAgICAgICAgICAgICBzdHJhdGVnaWVzID0gY29tcG9uZW50ICLQodGC0YDQsNGC0LXQs9GW0Zcg0LzQvtC00LXQu9C10LkiICLQkNC70LPQvtGA0LjRgtC80Lgg0L/RgNC+0LPQvdC+0LfRgyDRgNC10LfRg9C70YzRgtCw0YLRltCyINGWINC30LzRltC90Lgg0YbRltC9ICjQv9Cw0YLQtdGA0L0gU3RyYXRlZ3kpIiAic2Npa2l0LWxlYXJuLCBOdW1QeSIKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGdyb3VwICLQqNCw0YAg0ZbQvdGE0YDQsNGB0YLRgNGD0LrRgtGD0YDQuCIgewogICAgICAgICAgICAgICAgICAgIHNvdXJjZUFkYXB0ZXJzID0gY29tcG9uZW50ICLQkNC00LDQv9GC0LXRgNC4INC00LbQtdGA0LXQuyDQtNCw0L3QuNGFIiAi0JfQstC+0LTRj9GC0Ywg0LLRltC00L/QvtCy0ZbQtNGWIEZhc3RGMSDRliBKb2xwaWNhIEYxINC00L4g0ZTQtNC40L3QvtCz0L4g0YTQvtGA0LzQsNGC0YMgKNC/0LDRgtC10YDQvSBBZGFwdGVyKSIgImZhc3RmMSwgaHR0cHgiCiAgICAgICAgICAgICAgICAgICAgZ2FtZVJlcG9zID0gY29tcG9uZW50ICLQoNC10L/QvtC30LjRgtC+0YDRltGXINC00LDQvdC40YUg0LPRgNC4IiAi0JPRgNCw0L0t0J/RgNGWLCDQv9GA0LDQstC40LvQsCDRgtCwINC/0YDQvtCz0L3QvtC30LggKNC/0LDRgtC10YDQvSBSZXBvc2l0b3J5KSIgIlNRTEFsY2hlbXkiCiAgICAgICAgICAgICAgICAgICAgbW9kZWxSZXBvID0gY29tcG9uZW50ICLQoNC10L/QvtC30LjRgtC+0YDRltC5INC80L7QtNC10LvQtdC5IiAi0JfQsNC/0LjRgSDQvNC+0LTQtdC70ZYg0Lcg0LzQtdGC0YDQuNC60LDQvNC4INGC0LAg0ZfRlyDRhNCw0LnQuyAo0L/QsNGC0LXRgNC9IFJlcG9zaXRvcnkpIiAiU1FMQWxjaGVteSwgam9ibGliIgogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfQoKICAgICAgICAvLyDQoNGW0LLQtdC90YwgMTog0YHQuNGB0YLQtdC80L3QuNC5INC60L7QvdGC0LXQutGB0YIsINCx0LXQtyDRgtC10YXQvdC+0LvQvtCz0ZbQuQogICAgICAgIHVzZXIgLT4gZnBwICLQl9Cw0L/QuNGC0YPRlCDRgNC10LrQvtC80LXQvdC00L7QstCw0L3RliDRgdC60LvQsNC00LgsINC30LHQtdGA0ZbQs9Cw0ZQg0L7QsdGA0LDQvdC40Lkg0YHQutC70LDQtCIKICAgICAgICBlbmdpbmVlciAtPiBmcHAgItCX0LDQstCw0L3RgtCw0LbRg9GUINC00LDQvdGWINC5INC/0YDQsNCy0LjQu9CwLCDQt9Cw0L/Rg9GB0LrQsNGUINC+0L3QvtCy0LvQtdC90L3RjyDQvNC+0LTQtdC70LXQuSDRliDQv9GA0L7Qs9C90L7Qt9GW0LIiCiAgICAgICAgZnBwIC0+IGF1dGggItCf0LXRgNC10LDQtNGA0LXRgdC+0LLRg9GUINC90LAg0LLRhdGW0LQsINC+0YLRgNC40LzRg9GUINC/0ZbQtNGC0LLQtdGA0LTQttC10L3QvdGPINC+0YHQvtCx0Lgg0YLQsCBlbWFpbCIKICAgICAgICBmcHAgLT4gZmFzdGYxICLQntGC0YDQuNC80YPRlCDQtNCw0L3RliDQt9Cw0LLQtdGA0YjQtdC90LjRhSDRgdC10YHRltC5IgogICAgICAgIGZwcCAtPiBqb2xwaWNhICLQntGC0YDQuNC80YPRlCDQutCw0LvQtdC90LTQsNGALCDQt9Cw0Y/QstC60Lgg0Lkg0YDQtdC30YPQu9GM0YLQsNGC0LgiCgogICAgICAgIC8vINCg0ZbQstC10L3RjCAyOiDQutC+0L3RgtC10LnQvdC10YDQuAogICAgICAgIHVzZXIgLT4gd2ViICLQn9GW0LTQsdC40YDQsNGUINGC0LAg0LfQsdC10YDRltCz0LDRlCDRgdC60LvQsNC00LgiICJIVFRQUyIKICAgICAgICBlbmdpbmVlciAtPiB3ZWIgItCX0LDQstCw0L3RgtCw0LbRg9GUINC00LDQvdGWLCDQt9Cw0L/Rg9GB0LrQsNGUINC+0L3QvtCy0LvQtdC90L3RjyIgIkhUVFBTIgogICAgICAgIHdlYiAtPiBhdXRoICLQn9C10YDQtdCw0LTRgNC10YHQvtCy0YPRlCDQsNC60YLQvtGA0LAg0L3QsCDQstGF0ZbQtCIgIk9JREMvSFRUUFMiCiAgICAgICAgd2ViIC0+IGFwaSAi0J3QsNC00YHQuNC70LDRlCDQt9Cw0L/QuNGC0Lgg0Lkg0LrQvtC80LDQvdC00LgiICJKU09OL0hUVFBTIgogICAgICAgIGFwaSAtPiBhdXRoICLQntCx0LzRltC90Y7RlCDQutC+0LQg0LLRhdC+0LTRgyDQvdCwINC00LDQvdGWINC+0YHQvtCx0LgiICJPSURDL0hUVFBTIgogICAgICAgIGFwaSAtPiBkYiAi0KfQuNGC0LDRlCDQv9GA0L7Qs9C90L7Qt9C4INC5INC/0YDQsNCy0LjQu9CwLCDQt9Cx0LXRgNGW0LPQsNGUINGB0LrQu9Cw0LTQuCIgIlNRTC9UQ1AiCiAgICAgICAgYXBpIC0+IHF1ZXVlICLQodGC0LDQstC40YLRjCDQt9Cw0LLQtNCw0L3QvdGPLCDRh9C40YLQsNGUINGX0YXQvdGW0Lkg0YHRgtCw0L0iICJSZWRpcy9UQ1AiICLQkNGB0LjQvdGF0YDQvtC90L3QuNC5IgogICAgICAgIHdvcmtlciAtPiBxdWV1ZSAi0JfQsNCx0LjRgNCw0ZQg0LfQsNCy0LTQsNC90L3Rjywg0LfQsNC/0LjRgdGD0ZQg0YDQtdC30YPQu9GM0YLQsNGCIiAiUmVkaXMvVENQIiAi0JDRgdC40L3RhdGA0L7QvdC90LjQuSIKICAgICAgICB3b3JrZXIgLT4gZGIgItCn0LjRgtCw0ZQg0LTQsNC90ZYsINC30LHQtdGA0ZbQs9Cw0ZQg0LzQvtC00LXQu9GWINC5INC/0YDQvtCz0L3QvtC30LgiICJTUUwvVENQIgogICAgICAgIHdvcmtlciAtPiBzdG9yZSAi0JfQsdC10YDRltCz0LDRlCDQuSDQt9Cw0LLQsNC90YLQsNC20YPRlCDRhNCw0LnQu9C4INC80L7QtNC10LvQtdC5IiAi0KTQsNC50LvQvtCy0LjQuSDQtNC+0YHRgtGD0L8iCiAgICAgICAgd29ya2VyIC0+IGZhc3RmMSAi0J7RgtGA0LjQvNGD0ZQg0LTQsNC90ZYg0LfQsNCy0LXRgNGI0LXQvdC40YUg0YHQtdGB0ZbQuSIgIkhUVFBTIgogICAgICAgIHdvcmtlciAtPiBqb2xwaWNhICLQntGC0YDQuNC80YPRlCDQutCw0LvQtdC90LTQsNGALCDQt9Cw0Y/QstC60Lgg0Lkg0YDQtdC30YPQu9GM0YLQsNGC0LgiICJKU09OL0hUVFBTIgoKICAgICAgICAvLyDQoNGW0LLQtdC90YwgMzog0LrQvtC80L/QvtC90LXQvdGC0Lgg0LrQvtC90YLQtdC50L3QtdGA0LAgwqvQntCx0YDQvtCx0L3QuNC6INC80L7QtNC10LvQtdC5INGWINC00LDQvdC40YXCuwogICAgICAgIHRhc2tJbiAtPiBxdWV1ZSAi0JfQsNCx0LjRgNCw0ZQg0LfQsNCy0LTQsNC90L3Rjywg0LfQsNC/0LjRgdGD0ZQg0YDQtdC30YPQu9GM0YLQsNGCIiAiUmVkaXMvVENQIiAi0JDRgdC40L3RhdGA0L7QvdC90LjQuSIKICAgICAgICB0YXNrSW4gLT4gZGF0YVN2YyAi0J/QtdGA0LXQtNCw0ZQg0LfQsNCy0LTQsNC90L3RjyBVQy0wNiwgVUMtMDciCiAgICAgICAgdGFza0luIC0+IG1vZGVsTWdyICLQn9C10YDQtdC00LDRlCDQt9Cw0LLQtNCw0L3QvdGPIFVDLTA4LCBVQy0xMCIKICAgICAgICBkYXRhU3ZjIC0+IHNvdXJjZUFkYXB0ZXJzICLQl9Cw0L/QuNGC0YPRlCDQtNCw0L3RliDRgdC10YHRltC5IgogICAgICAgIGRhdGFTdmMgLT4gZ2FtZVJlcG9zICLQl9Cx0LXRgNGW0LPQsNGUINC/0LXRgNC10LLRltGA0LXQvdGWINC00LDQvdGWINC5INC/0YDQsNCy0LjQu9CwIgogICAgICAgIG1vZGVsTWdyIC0+IHF1YWxpdHlTdmMgItCf0LXRgNC10LTQsNGUINC80L7QtNC10LvRliDQvdCwINC+0YbRltC90LrRgyIKICAgICAgICBtb2RlbE1nciAtPiBmb3JlY2FzdFN2YyAi0JfQsNC/0YPRgdC60LDRlCDQv9GA0L7Qs9C90L7Qt9GD0LLQsNC90L3RjyIKICAgICAgICBtb2RlbE1nciAtPiBzdHJhdGVnaWVzICLQndCw0LLRh9Cw0ZQg0LrQsNC90LTQuNC00LDRgtGW0LIiCiAgICAgICAgbW9kZWxNZ3IgLT4gZ2FtZVJlcG9zICLQp9C40YLQsNGUINC/0YDQvtCy0LXQtNC10L3RliDQk9GA0LDQvS3Qn9GA0ZYiCiAgICAgICAgbW9kZWxNZ3IgLT4gbW9kZWxSZXBvICLQp9C40YLQsNGUINC/0L7RgtC+0YfQvdGWLCDQt9Cx0LXRgNGW0LPQsNGUINC/0YDQuNC50L3Rj9GC0ZYg0LzQvtC00LXQu9GWIgogICAgICAgIHF1YWxpdHlTdmMgLT4gc3RyYXRlZ2llcyAi0J7RhtGW0L3RjtGUINC90LAg0YLQtdGB0YLQvtCy0ZbQuSDQstC40LHRltGA0YbRliIKICAgICAgICBmb3JlY2FzdFN2YyAtPiBzdHJhdGVnaWVzICLQntCx0YfQuNGB0LvRjtGUINC/0YDQvtCz0L3QvtC30LgiCiAgICAgICAgZm9yZWNhc3RTdmMgLT4gZ2FtZVJlcG9zICLQp9C40YLQsNGUINC/0YDQsNCy0LjQu9CwLCDQt9Cx0LXRgNGW0LPQsNGUINC/0YDQvtCz0L3QvtC30LgiCiAgICAgICAgc291cmNlQWRhcHRlcnMgLT4gZmFzdGYxICLQntGC0YDQuNC80YPRlCDQtNCw0L3RliDQt9Cw0LLQtdGA0YjQtdC90LjRhSDRgdC10YHRltC5IiAiSFRUUFMiCiAgICAgICAgc291cmNlQWRhcHRlcnMgLT4gam9scGljYSAi0J7RgtGA0LjQvNGD0ZQg0LrQsNC70LXQvdC00LDRgCwg0LfQsNGP0LLQutC4INC5INGA0LXQt9GD0LvRjNGC0LDRgtC4IiAiSlNPTi9IVFRQUyIKICAgICAgICBnYW1lUmVwb3MgLT4gZGIgItCn0LjRgtCw0ZQg0Lkg0LfQsNC/0LjRgdGD0ZQg0LTQsNC90ZYg0LPRgNC4IiAiU1FML1RDUCIKICAgICAgICBtb2RlbFJlcG8gLT4gZGIgItCn0LjRgtCw0ZQg0Lkg0LfQsNC/0LjRgdGD0ZQg0LzQvtC00LXQu9GWINGC0LAg0LzQtdGC0YDQuNC60LgiICJTUUwvVENQIgogICAgICAgIG1vZGVsUmVwbyAtPiBzdG9yZSAi0JfQsdC10YDRltCz0LDRlCDQuSDQt9Cw0LLQsNC90YLQsNC20YPRlCDRhNCw0LnQu9C4INC80L7QtNC10LvQtdC5IiAi0KTQsNC50LvQvtCy0LjQuSDQtNC+0YHRgtGD0L8iCgogICAgICAgIC8vINCg0L7Qt9Cz0L7RgNGC0LDQvdC90Y8KICAgICAgICBwcm9kID0gZGVwbG95bWVudEVudmlyb25tZW50ICJQcm9kdWN0aW9uIiB7CiAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQn9GA0LjRgdGC0YDRltC5INCw0LrRgtC+0YDQsCIgIiIgItCf0Jog0LDQsdC+INGB0LzQsNGA0YLRhNC+0L0iIHsKICAgICAgICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQktC10LEt0LHRgNCw0YPQt9C10YAiICIiICJDaHJvbWUsIFNhZmFyaSwgRmlyZWZveCDQsNCx0L4gRWRnZSIgewogICAgICAgICAgICAgICAgICAgIHdlYkluc3QgPSBjb250YWluZXJJbnN0YW5jZSB3ZWIKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KXQvNCw0YDQvdC40Lkg0L/RgNC+0LLQsNC50LTQtdGAIiAiIiAi0JTQsNGC0LAt0YbQtdC90YLRgCDRgyDQhNChIiB7CiAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0JLRltGA0YLRg9Cw0LvRjNC90LjQuSDRgdC10YDQstC10YAiICIiICJVYnVudHUgU2VydmVyIDI0LjA0IExUUywgRG9ja2VyIEVuZ2luZSIgewogICAgICAgICAgICAgICAgICAgIHByb3h5ID0gaW5mcmFzdHJ1Y3R1cmVOb2RlICLQl9Cy0L7RgNC+0YLQvdC40Lkg0L/RgNC+0LrRgdGWIiAi0JfQsNCy0LXRgNGI0YPRlCBUTFMsINGA0L7Qt9C00LDRlCDRhNCw0LnQu9C4IFNQQSwg0L/QtdGA0LXQtNCw0ZQg0LfQsNC/0LjRgtC4INC00L4gQVBJIiAibmdpbngiCiAgICAgICAgICAgICAgICAgICAgYXBpSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIGFwaQogICAgICAgICAgICAgICAgICAgIHF1ZXVlSW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIHF1ZXVlCiAgICAgICAgICAgICAgICAgICAgZGVwbG95bWVudE5vZGUgItCf0YDQvtGG0LXRgdC4INC+0LHRgNC+0LHQvdC40LrQsCIgItCe0LrRgNC10LzQviDQtNC70Y8g0YLQtdGA0LzRltC90L7QstC40YUg0LfQsNCy0LTQsNC90Ywg0ZYg0LTQu9GPINC90LDQstGH0LDQvdC90Y8iICJEb2NrZXIsINC70ZbQvNGW0YIg0L/RgNC+0YbQtdGB0L7RgNCwIiAiIiAyIHsKICAgICAgICAgICAgICAgICAgICAgICAgd29ya2VySW5zdCA9IGNvbnRhaW5lckluc3RhbmNlIHdvcmtlcgogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KHQmtCR0JQiICIiICJNeVNRTCA4LjQgQ29tbXVuaXR5IFNlcnZlciIgewogICAgICAgICAgICAgICAgICAgICAgICBkYkluc3QgPSBjb250YWluZXJJbnN0YW5jZSBkYgogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0J/QvtGB0YLRltC50L3QuNC5INGC0L7QvCIgIiIgIkRvY2tlciB2b2x1bWUsIFNTRCIgewogICAgICAgICAgICAgICAgICAgICAgICBzdG9yZUluc3QgPSBjb250YWluZXJJbnN0YW5jZSBzdG9yZQogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGJhY2t1cCA9IGluZnJhc3RydWN0dXJlTm9kZSAi0KHRhdC+0LLQuNGJ0LUg0YDQtdC30LXRgNCy0L3QuNGFINC60L7Qv9GW0LkiICLQqdC+0LTQtdC90L3RliDQutC+0L/RltGXINCR0JQg0ZYg0YTQsNC50LvRltCyINC80L7QtNC10LvQtdC5IiAi0J7QsSfRlNC60YLQvdC1INGB0YXQvtCy0LjRidC1IgogICAgICAgICAgICB9CiAgICAgICAgICAgIHdlYkluc3QgLT4gcHJveHkgItCX0LDQstCw0L3RgtCw0LbRg9GUIFNQQSwg0L3QsNC00YHQuNC70LDRlCDQt9Cw0L/QuNGC0LgiICJIVFRQUywg0L/QvtGA0YIgNDQzIgogICAgICAgICAgICBwcm94eSAtPiBhcGlJbnN0ICLQn9C10YDQtdC00LDRlCDQt9Cw0L/QuNGC0Lgg0LTQviBBUEkiICJIVFRQLCDQv9C+0YDRgiA4MDAwIgogICAgICAgICAgICBkYkluc3QgLT4gYmFja3VwICLQqdC+0LTQtdC90L3QsCDRgNC10LfQtdGA0LLQvdCwINC60L7Qv9GW0Y8iICJIVFRQUyIKICAgICAgICAgICAgc3RvcmVJbnN0IC0+IGJhY2t1cCAi0KnQvtC00LXQvdC90LAg0YDQtdC30LXRgNCy0L3QsCDQutC+0L/RltGPIiAiSFRUUFMiCiAgICAgICAgfQogICAgfQoKICAgIHZpZXdzIHsKICAgICAgICBzeXN0ZW1Db250ZXh0IGZwcCAiQ29udGV4dCIgIkRSUyBCb29zdCDigJMg0LzQvdC+0LbQvdC40Log0L7Rh9C+0Log0L7QtNC90L7Qs9C+INC/0ZbQu9C+0YLQsCDRgdC60LvQsNC00YMiIHsKICAgICAgICAgICAgdGl0bGUgItCU0ZbQsNCz0YDQsNC80LAg0YHQuNGB0YLQtdC80L3QvtCz0L4g0LrQvtC90YLQtdC60YHRgtGDOiBGMSBGYW50YXN5IFByZWRpY3RvciIKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIgMjkwIDUwCiAgICAgICAgfQoKICAgICAgICBjb250YWluZXIgZnBwICJDb250YWluZXJzIiAiQVBJIOKAkyDQv9GA0L7Qs9GA0LDQvNC90LjQuSDRltC90YLQtdGA0YTQtdC50YE7IFNQQSDigJMg0L7QtNC90L7RgdGC0L7RgNGW0L3QutC+0LLQuNC5INC30LDRgdGC0L7RgdGD0L3QvtC6OyBPSURDIOKAkyBPcGVuSUQgQ29ubmVjdDsgUlEg4oCTIFJlZGlzIFF1ZXVlIiB7CiAgICAgICAgICAgIHRpdGxlICLQlNGW0LDQs9GA0LDQvNCwINC60L7QvdGC0LXQudC90LXRgNGW0LI6IEYxIEZhbnRhc3kgUHJlZGljdG9yIgogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICB9CgogICAgICAgIGNvbXBvbmVudCB3b3JrZXIgIkNvbXBvbmVudHMiICJVQyDigJMg0L/RgNC10YbQtdC00LXQvdGCINCb0KAg4oSWIDY7IFJRIOKAkyBSZWRpcyBRdWV1ZSIgewogICAgICAgICAgICB0aXRsZSAi0JTRltCw0LPRgNCw0LzQsCDQutC+0LzQv9C+0L3QtdC90YLRltCyOiDQntCx0YDQvtCx0L3QuNC6INC80L7QtNC10LvQtdC5INGWINC00LDQvdC40YUiCiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgIH0KCiAgICAgICAgZHluYW1pYyBmcHAgIlVDMDgiICJBUEkg4oCTINC/0YDQvtCz0YDQsNC80L3QuNC5INGW0L3RgtC10YDRhNC10LnRgTsgU1BBIOKAkyDQvtC00L3QvtGB0YLQvtGA0ZbQvdC60L7QstC40Lkg0LfQsNGB0YLQvtGB0YPQvdC+0Lo7IFJRIOKAkyBSZWRpcyBRdWV1ZSIgewogICAgICAgICAgICB0aXRsZSAi0JTQuNC90LDQvNGW0YfQvdCwINC00ZbQsNCz0YDQsNC80LA6IFVDLTA4IMKr0J7QvdC+0LLQuNGC0Lgg0LzQvtC00LXQu9GWwrssINGD0YHQv9GW0YjQvdC40Lkg0YHRhtC10L3QsNGA0ZbQuSIKICAgICAgICAgICAgZW5naW5lZXIgLT4gd2ViICLQl9Cw0L/Rg9GB0LrQsNGUINC+0L3QvtCy0LvQtdC90L3RjyDQvNC+0LTQtdC70LXQuSIKICAgICAgICAgICAgd2ViIC0+IGFwaSAi0J3QsNC00YHQuNC70LDRlCDQutC+0LzQsNC90LTRgyDQvtC90L7QstC70LXQvdC90Y8iCiAgICAgICAgICAgIGFwaSAtPiBxdWV1ZSAi0KHRgtCw0LLQuNGC0Ywg0LfQsNCy0LTQsNC90L3RjyDCq9Ce0L3QvtCy0LjRgtC4INC80L7QtNC10LvRlsK7IgogICAgICAgICAgICB3b3JrZXIgLT4gcXVldWUgItCX0LDQsdC40YDQsNGUINC30LDQstC00LDQvdC90Y8iCiAgICAgICAgICAgIHdvcmtlciAtPiBkYiAi0KfQuNGC0LDRlCDQvNC+0LTQtdC70ZYg0YLQsCDQtNCw0L3RliDQk9GA0LDQvS3Qn9GA0ZYiCiAgICAgICAgICAgIHdvcmtlciAtPiBzdG9yZSAi0JfQsNCy0LDQvdGC0LDQttGD0ZQg0YTQsNC50LvQuCDQvNC+0LTQtdC70LXQuSIKICAgICAgICAgICAgd29ya2VyIC0+IHN0b3JlICLQl9Cx0LXRgNGW0LPQsNGUINGE0LDQudC70Lgg0L/RgNC40LnQvdGP0YLQuNGFINC80L7QtNC10LvQtdC5IgogICAgICAgICAgICB3b3JrZXIgLT4gZGIgItCX0LHQtdGA0ZbQs9Cw0ZQg0LzQvtC00LXQu9GWINGC0LAg0LzQtdGC0YDQuNC60LgiCiAgICAgICAgICAgIHdvcmtlciAtPiBkYiAi0JfQsdC10YDRltCz0LDRlCDQv9GA0L7Qs9C90L7Qt9C4IChVQy0xMCkiCiAgICAgICAgICAgIHdvcmtlciAtPiBxdWV1ZSAi0JfQsNC/0LjRgdGD0ZQg0YDQtdC30YPQu9GM0YLQsNGCINC30LDQstC00LDQvdC90Y8iCiAgICAgICAgICAgIHdlYiAtPiBhcGkgItCX0LDQv9C40YLRg9GUINGB0YLQsNC9INC30LDQstC00LDQvdC90Y8iCiAgICAgICAgICAgIGFwaSAtPiBxdWV1ZSAi0KfQuNGC0LDRlCDRgNC10LfRg9C70YzRgtCw0YIg0LfQsNCy0LTQsNC90L3RjyIKICAgICAgICB9CgogICAgICAgIGRlcGxveW1lbnQgZnBwIHByb2QgIkRlcGxveW1lbnQiICJUTFMg4oCTINC30LDRhdC40YHRgiDRgtGA0LDQvdGB0L/QvtGA0YLQvdC+0LPQviDRgNGW0LLQvdGPOyBTUEEg4oCTINC+0LTQvdC+0YHRgtC+0YDRltC90LrQvtCy0LjQuSDQt9Cw0YHRgtC+0YHRg9C90L7Qujsg0KHQmtCR0JQg4oCTINGB0LjRgdGC0LXQvNCwINC60LXRgNGD0LLQsNC90L3RjyDQkdCUIiB7CiAgICAgICAgICAgIHRpdGxlICLQlNGW0LDQs9GA0LDQvNCwINGA0L7Qt9Cz0L7RgNGC0LDQvdC90Y86IEYxIEZhbnRhc3kgUHJlZGljdG9yLCDRgdC10YDQtdC00L7QstC40YnQtSBQcm9kdWN0aW9uIgogICAgICAgICAgICBpbmNsdWRlICoKICAgICAgICAgICAgLy8g0JfQsNC/0LjRgtC4INCx0YDQsNGD0LfQtdGA0LAg0YTQsNC60YLQuNGH0L3QviDQv9GA0L7RhdC+0LTRj9GC0Ywg0YfQtdGA0LXQtyDQt9Cy0L7RgNC+0YLQvdC40Lkg0L/RgNC+0LrRgdGWCiAgICAgICAgICAgIGV4Y2x1ZGUgcmVsYXRpb25zaGlwPT13ZWJJbnN0LT5hcGlJbnN0CiAgICAgICAgfQoKICAgICAgICBwcm9wZXJ0aWVzIHsKICAgICAgICAgICAgInN0cnVjdHVyaXpyLm1ldGFkYXRhIiAiZmFsc2UiCiAgICAgICAgfQoKICAgICAgICB0ZXJtaW5vbG9neSB7CiAgICAgICAgICAgIHBlcnNvbiAi0J7RgdC+0LHQsCIKICAgICAgICAgICAgc29mdHdhcmVTeXN0ZW0gItCf0YDQvtCz0YDQsNC80L3QsCDRgdC40YHRgtC10LzQsCIKICAgICAgICAgICAgY29udGFpbmVyICLQmtC+0L3RgtC10LnQvdC10YAiCiAgICAgICAgICAgIGNvbXBvbmVudCAi0JrQvtC80L/QvtC90LXQvdGCIgogICAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0JLRg9C30L7QuyDRgNC+0LfQs9C+0YDRgtCw0L3QvdGPIgogICAgICAgICAgICBpbmZyYXN0cnVjdHVyZU5vZGUgItCG0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0L3QuNC5INCy0YPQt9C+0LsiCiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAi0JfQsifRj9C30L7QuiIKICAgICAgICB9CgogICAgICAgIHN0eWxlcyB7CiAgICAgICAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICAgICAgICAgIGZvbnRTaXplIDMyCiAgICAgICAgICAgICAgICB3aWR0aCA0ODAKICAgICAgICAgICAgICAgIGhlaWdodCAyOTAKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICLQntGB0L7QsdCwIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzA4NDI3YgogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICAgICAgaGVpZ2h0IDQxMAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgItCg0L7Qt9GA0L7QsdC70Y7QstCw0L3QsCDRgdC40YHRgtC10LzQsCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMTE2OGJkCiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAi0JfQvtCy0L3RltGI0L3RjyDRgdC40YHRgtC10LzQsCIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjNmI2YjZiCiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMyYjc4YzIKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICLQkdGA0LDRg9C30LXRgCIgewogICAgICAgICAgICAgICAgc2hhcGUgV2ViQnJvd3NlcgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgItCR0LDQt9CwINC00LDQvdC40YUiIHsKICAgICAgICAgICAgICAgIHNoYXBlIEN5bGluZGVyCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAi0KfQtdGA0LPQsCIgewogICAgICAgICAgICAgICAgc2hhcGUgUGlwZQogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgItCk0LDQudC70L7QstC1INGB0YXQvtCy0LjRidC1IiB7CiAgICAgICAgICAgICAgICBzaGFwZSBGb2xkZXIKICAgICAgICAgICAgfQogICAgICAgICAgICBlbGVtZW50ICJDb21wb25lbnQiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2I3ZDZmNAogICAgICAgICAgICAgICAgY29sb3IgIzAwMDAwMAogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIkluZnJhc3RydWN0dXJlIE5vZGUiIHsKICAgICAgICAgICAgICAgIGJhY2tncm91bmQgI2U1ZTVlNQogICAgICAgICAgICAgICAgY29sb3IgIzAwMDAwMAogICAgICAgICAgICB9CiAgICAgICAgICAgIHJlbGF0aW9uc2hpcCAiUmVsYXRpb25zaGlwIiB7CiAgICAgICAgICAgICAgICBjb2xvciAjNDQ0NDQ0CiAgICAgICAgICAgICAgICBmb250U2l6ZSAyOQogICAgICAgICAgICAgICAgd2lkdGggMjgwCiAgICAgICAgICAgICAgICBzdHlsZSBkYXNoZWQKICAgICAgICAgICAgfQogICAgICAgICAgICByZWxhdGlvbnNoaXAgItCQ0YHQuNC90YXRgNC+0L3QvdC40LkiIHsKICAgICAgICAgICAgICAgIGNvbG9yICNiODVjMDAKICAgICAgICAgICAgICAgIHN0eWxlIGRvdHRlZAogICAgICAgICAgICB9CiAgICAgICAgfQogICAgfQp9"
+  },
+  "views" : {
+    "componentViews" : [ {
+      "containerId" : "12",
+      "description" : "UC – прецедент ЛР № 6; RQ – Redis Queue",
+      "dimensions" : {
+        "height" : 3740,
+        "width" : 3130
+      },
+      "elements" : [ {
+        "id" : "4",
+        "x" : 2480,
+        "y" : 3220
+      }, {
+        "id" : "5",
+        "x" : 1710,
+        "y" : 3220
+      }, {
+        "id" : "9",
+        "x" : 1710,
+        "y" : 110
+      }, {
+        "id" : "10",
+        "x" : 1710,
+        "y" : 2730
+      }, {
+        "id" : "11",
+        "x" : 940,
+        "y" : 2730
+      }, {
+        "id" : "13",
+        "x" : 1710,
+        "y" : 600
+      }, {
+        "id" : "14",
+        "x" : 2480,
+        "y" : 1140
+      }, {
+        "id" : "15",
+        "x" : 940,
+        "y" : 1140
+      }, {
+        "id" : "16",
+        "x" : 170,
+        "y" : 1140
+      }, {
+        "id" : "17",
+        "x" : 1710,
+        "y" : 1140
+      }, {
+        "id" : "18",
+        "x" : 940,
+        "y" : 1610
+      }, {
+        "id" : "19",
+        "x" : 2480,
+        "y" : 2160
+      }, {
+        "id" : "20",
+        "x" : 1710,
+        "y" : 2160
+      }, {
+        "id" : "21",
+        "x" : 170,
+        "y" : 2160
+      } ],
+      "externalContainerBoundariesVisible" : false,
+      "key" : "Components",
+      "name" : "Component View: F1 Fantasy Predictor - Обробник моделей і даних",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "39"
+      }, {
+        "id" : "40",
+        "position" : 55
+      }, {
+        "id" : "41",
+        "position" : 60
+      }, {
+        "id" : "42"
+      }, {
+        "id" : "43"
+      }, {
+        "id" : "44"
+      }, {
+        "id" : "45"
+      }, {
+        "id" : "46"
+      }, {
+        "id" : "47",
+        "position" : 65,
+        "vertices" : [ {
+          "x" : 1570,
+          "y" : 1760
+        } ]
+      }, {
+        "id" : "48",
+        "position" : 60,
+        "vertices" : [ {
+          "x" : 790,
+          "y" : 1760
+        } ]
+      }, {
+        "id" : "49"
+      }, {
+        "id" : "50"
+      }, {
+        "id" : "51"
+      }, {
+        "id" : "52"
+      }, {
+        "id" : "53"
+      }, {
+        "id" : "54"
+      }, {
+        "id" : "55"
+      }, {
+        "id" : "56"
+      } ],
+      "title" : "Діаграма компонентів: Обробник моделей і даних"
+    } ],
+    "configuration" : {
+      "properties" : {
+        "structurizr.metadata" : "false"
+      },
+      "styles" : {
+        "elements" : [ {
+          "background" : "#b7d6f4",
+          "color" : "#000000",
+          "tag" : "Component"
+        }, {
+          "background" : "#2b78c2",
+          "color" : "#ffffff",
+          "tag" : "Container"
+        }, {
+          "fontSize" : 32,
+          "height" : 290,
+          "tag" : "Element",
+          "width" : 480
+        }, {
+          "background" : "#e5e5e5",
+          "color" : "#000000",
+          "tag" : "Infrastructure Node"
+        }, {
+          "shape" : "Cylinder",
+          "tag" : "База даних"
+        }, {
+          "shape" : "WebBrowser",
+          "tag" : "Браузер"
+        }, {
+          "background" : "#6b6b6b",
+          "color" : "#ffffff",
+          "tag" : "Зовнішня система"
+        }, {
+          "background" : "#08427b",
+          "color" : "#ffffff",
+          "height" : 410,
+          "shape" : "Person",
+          "tag" : "Особа"
+        }, {
+          "background" : "#1168bd",
+          "color" : "#ffffff",
+          "tag" : "Розроблювана система"
+        }, {
+          "shape" : "Folder",
+          "tag" : "Файлове сховище"
+        }, {
+          "shape" : "Pipe",
+          "tag" : "Черга"
+        } ],
+        "relationships" : [ {
+          "color" : "#444444",
+          "fontSize" : 29,
+          "style" : "Dashed",
+          "tag" : "Relationship",
+          "width" : 280
+        }, {
+          "color" : "#b85c00",
+          "style" : "Dotted",
+          "tag" : "Асинхронний"
+        } ]
+      },
+      "terminology" : {
+        "component" : "Компонент",
+        "container" : "Контейнер",
+        "deploymentNode" : "Вузол розгортання",
+        "infrastructureNode" : "Інфраструктурний вузол",
+        "person" : "Особа",
+        "relationship" : "Зв'язок",
+        "softwareSystem" : "Програмна система"
+      }
+    },
+    "containerViews" : [ {
+      "description" : "API – програмний інтерфейс; SPA – односторінковий застосунок; OIDC – OpenID Connect; RQ – Redis Queue",
+      "dimensions" : {
+        "height" : 2980,
+        "width" : 2320
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 500,
+        "y" : 110
+      }, {
+        "id" : "2",
+        "x" : 1240,
+        "y" : 110
+      }, {
+        "id" : "3",
+        "x" : 1730,
+        "y" : 750
+      }, {
+        "id" : "4",
+        "x" : 1730,
+        "y" : 1980
+      }, {
+        "id" : "5",
+        "x" : 1730,
+        "y" : 2460
+      }, {
+        "id" : "7",
+        "x" : 870,
+        "y" : 750
+      }, {
+        "id" : "8",
+        "x" : 870,
+        "y" : 1240
+      }, {
+        "id" : "9",
+        "x" : 870,
+        "y" : 1730
+      }, {
+        "id" : "10",
+        "x" : 110,
+        "y" : 1730
+      }, {
+        "id" : "11",
+        "x" : 110,
+        "y" : 2220
+      }, {
+        "id" : "12",
+        "x" : 870,
+        "y" : 2220
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "Containers",
+      "name" : "Container View: F1 Fantasy Predictor",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "27"
+      }, {
+        "id" : "28"
+      }, {
+        "id" : "29"
+      }, {
+        "id" : "30"
+      }, {
+        "id" : "31"
+      }, {
+        "id" : "32"
+      }, {
+        "id" : "33"
+      }, {
+        "id" : "34"
+      }, {
+        "id" : "35"
+      }, {
+        "id" : "36"
+      }, {
+        "id" : "37"
+      }, {
+        "id" : "38"
+      } ],
+      "softwareSystemId" : "6",
+      "title" : "Діаграма контейнерів: F1 Fantasy Predictor"
+    } ],
+    "deploymentViews" : [ {
+      "description" : "TLS – захист транспортного рівня; SPA – односторінковий застосунок; СКБД – система керування БД",
+      "dimensions" : {
+        "height" : 2520,
+        "width" : 3340
+      },
+      "elements" : [ {
+        "id" : "57",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "58",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "59",
+        "x" : 110,
+        "y" : 110
+      }, {
+        "id" : "60",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "61",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "62",
+        "x" : 1010,
+        "y" : 110
+      }, {
+        "id" : "63",
+        "x" : 1010,
+        "y" : 610
+      }, {
+        "id" : "65",
+        "x" : 1010,
+        "y" : 1110
+      }, {
+        "id" : "67",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "68",
+        "x" : 1010,
+        "y" : 1670
+      }, {
+        "id" : "70",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "71",
+        "x" : 1870,
+        "y" : 730
+      }, {
+        "id" : "74",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "75",
+        "x" : 1870,
+        "y" : 1670
+      }, {
+        "id" : "77",
+        "x" : 2750,
+        "y" : 1200
+      } ],
+      "environment" : "Production",
+      "key" : "Deployment",
+      "name" : "Deployment View: F1 Fantasy Predictor - Production",
+      "order" : 5,
+      "relationships" : [ {
+        "id" : "66"
+      }, {
+        "id" : "69"
+      }, {
+        "id" : "72"
+      }, {
+        "id" : "73",
+        "position" : 62,
+        "vertices" : [ {
+          "x" : 1800,
+          "y" : 990
+        } ]
+      }, {
+        "id" : "76"
+      }, {
+        "id" : "78"
+      }, {
+        "id" : "79"
+      }, {
+        "id" : "80"
+      }, {
+        "id" : "81"
+      } ],
+      "softwareSystemId" : "6",
+      "title" : "Діаграма розгортання: F1 Fantasy Predictor, середовище Production"
+    } ],
+    "dynamicViews" : [ {
+      "description" : "API – програмний інтерфейс; SPA – односторінковий застосунок; RQ – Redis Queue",
+      "dimensions" : {
+        "height" : 1410,
+        "width" : 3160
+      },
+      "elementId" : "6",
+      "elements" : [ {
+        "id" : "2",
+        "x" : 110,
+        "y" : 110
+      }, {
+        "id" : "7",
+        "x" : 930,
+        "y" : 170
+      }, {
+        "id" : "8",
+        "x" : 1750,
+        "y" : 170
+      }, {
+        "id" : "9",
+        "x" : 2570,
+        "y" : 170
+      }, {
+        "id" : "10",
+        "x" : 930,
+        "y" : 870
+      }, {
+        "id" : "11",
+        "x" : 2570,
+        "y" : 870
+      }, {
+        "id" : "12",
+        "x" : 1750,
+        "y" : 870
+      } ],
+      "externalBoundariesVisible" : false,
+      "key" : "UC08",
+      "name" : "Dynamic View: F1 Fantasy Predictor",
+      "order" : 4,
+      "relationships" : [ {
+        "description" : "Запускає оновлення моделей",
+        "id" : "28",
+        "order" : "1",
+        "response" : false
+      }, {
+        "description" : "Надсилає команду оновлення",
+        "id" : "30",
+        "order" : "2",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1580,
+          "y" : 220
+        } ]
+      }, {
+        "description" : "Ставить завдання «Оновити моделі»",
+        "id" : "33",
+        "order" : "3",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 220
+        } ]
+      }, {
+        "description" : "Забирає завдання",
+        "id" : "34",
+        "order" : "4",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 2180,
+          "y" : 630
+        } ]
+      }, {
+        "description" : "Читає моделі та дані Гран-Прі",
+        "id" : "35",
+        "order" : "5",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1580,
+          "y" : 870
+        } ]
+      }, {
+        "description" : "Завантажує файли моделей",
+        "id" : "36",
+        "order" : "6",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 940
+        } ]
+      }, {
+        "description" : "Зберігає файли прийнятих моделей",
+        "id" : "36",
+        "order" : "7",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 1120
+        } ]
+      }, {
+        "description" : "Зберігає моделі та метрики",
+        "id" : "35",
+        "order" : "8",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1580,
+          "y" : 1015
+        } ]
+      }, {
+        "description" : "Зберігає прогнози (UC-10)",
+        "id" : "35",
+        "order" : "9",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1580,
+          "y" : 1160
+        } ]
+      }, {
+        "description" : "Записує результат завдання",
+        "id" : "34",
+        "order" : "10",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 2630,
+          "y" : 700
+        } ]
+      }, {
+        "description" : "Запитує стан завдання",
+        "id" : "30",
+        "order" : "11",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 1580,
+          "y" : 410
+        } ]
+      }, {
+        "description" : "Читає результат завдання",
+        "id" : "33",
+        "order" : "12",
+        "position" : 50,
+        "response" : false,
+        "vertices" : [ {
+          "x" : 2400,
+          "y" : 410
+        } ]
+      } ],
+      "title" : "Динамічна діаграма: UC-08 «Оновити моделі», успішний сценарій"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "edgeSeparation" : 50,
+        "nodeSeparation" : 50,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 290,
+        "vertices" : true
+      },
+      "description" : "DRS Boost – множник очок одного пілота складу",
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Context",
+      "name" : "System Context View: F1 Fantasy Predictor",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "22"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "26"
+      } ],
+      "softwareSystemId" : "6",
+      "title" : "Діаграма системного контексту: F1 Fantasy Predictor"
+    } ]
+  }
+}
